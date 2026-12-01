@@ -49,27 +49,25 @@ export default function LocationAwareOutagesSection() {
 
   if (!currentLocation) {
     return (
-      <div className="bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
-        <div className="max-w-xl">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-blue-300">
+      <div className="bg-white border border-gray-200/90 rounded-sm p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary block">
             Personalized Outage Updates
           </span>
-          <h2 className="text-2xl font-black tracking-tight mt-1">
+          <h2 className="text-lg font-semibold text-gray-900 tracking-tight mt-0.5">
             See electricity disruptions in your area
           </h2>
-          <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-            PowerGrid filters electricity updates specifically for your village, town, and feeder lines.
+          <p className="text-xs text-gray-500 mt-1">
+            Filter electricity updates specifically for your village, town, and feeder lines.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            <button
-              onClick={openOnboarding}
-              className="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold text-xs text-white shadow-sm transition-colors flex items-center gap-2"
-            >
-              <MapPin className="w-4 h-4" />
-              Find My Locality
-            </button>
-          </div>
         </div>
+        <button
+          onClick={openOnboarding}
+          className="px-4 py-2 rounded-sm brand-btn-primary font-medium text-xs shadow-xs flex items-center gap-2 shrink-0 self-start sm:self-center"
+        >
+          <MapPin className="w-4 h-4" />
+          Find My Locality
+        </button>
       </div>
     );
   }

@@ -47,22 +47,19 @@ export default function AdminAuditLogsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-1">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 mb-1">
-            <Shield className="w-3.5 h-3.5" /> Append-Only Immutable Ledger
-          </div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Security & Operational Audit Trail ({total})
+          <h1 className="header">
+            Security & Audit Trail ({total})
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Permanent forensic records of all outage publications, restoration updates, access events, and administrative changes.
+          <p className="header-title">
+            Append-only forensic ledger of outage publications, restoration updates, and access events
           </p>
         </div>
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-white p-4 rounded-sm border border-gray-200/90 shadow-xs">
         <form onSubmit={handleFilter} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -111,7 +108,7 @@ export default function AdminAuditLogsPage() {
 
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold shadow-sm transition-colors"
+            className="px-4 py-2 rounded-sm brand-btn-primary text-xs font-medium shadow-xs"
           >
             Query Ledger
           </button>
@@ -119,15 +116,15 @@ export default function AdminAuditLogsPage() {
       </div>
 
       {/* Audit Log Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-200/90 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-500">
+          <div className="p-12 text-center text-xs text-gray-500">
             Querying immutable audit records...
           </div>
         ) : logs.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+              <thead className="bg-gray-50/80 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="px-5 py-3.5">Timestamp</th>
                   <th className="px-5 py-3.5">Action Executed</th>

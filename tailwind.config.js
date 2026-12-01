@@ -7,28 +7,42 @@ module.exports = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-poppins)', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+      },
       colors: {
-        grid: {
-          50: '#f0f7ff',
-          100: '#e0effe',
-          200: '#bae0fd',
-          300: '#7cc7fb',
-          400: '#36abf7',
-          500: '#0c8fe9',
-          600: '#0271c7',
-          700: '#035ba1',
-          800: '#074d85',
-          900: '#0b416e',
-          950: '#072a4a',
+        primary: {
+          DEFAULT: '#0D7C70',
+          light: '#149688',
         },
-        navy: {
-          800: '#0f172a',
-          900: '#0b1120',
-          950: '#060a14',
-        }
+        secondary: '#B2EAE3',
+        accent: '#D97706',
+        grey: '#F4F4F4',
+        one: '#2bb5a5',
+        two: '#149688',
+        three: '#0d7c70',
+        grid: {
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2bb5a5',
+          500: '#149688',
+          600: '#0D7C70',
+          700: '#0f766e',
+          800: '#115e59',
+          900: '#134e4a',
+          950: '#042f2e',
+        },
+      },
+      borderRadius: {
+        xs: '2px',
+      },
+      boxShadow: {
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        '2xs': '0 1px 1px 0 rgb(0 0 0 / 0.03)',
       },
     },
   },
   plugins: [],
 };
-

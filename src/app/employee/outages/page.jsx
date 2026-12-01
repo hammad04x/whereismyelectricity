@@ -56,27 +56,27 @@ export default function EmployeeOutagesListPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-1">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Department Outage Records ({total})
+          <h1 className="header">
+            Outage Records ({total})
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Complete database of emergency incidents, scheduled shutdowns, and restored operations.
+          <p className="header-title">
+            Emergency incidents, scheduled shutdowns, and restored operations
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <Link
             href="/employee/outages/new-emergency"
-            className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-sm bg-red-50 text-red-700 border border-red-200 hover:bg-red-600 hover:text-white font-medium text-xs transition-colors flex items-center gap-1.5"
           >
             <AlertTriangle className="w-3.5 h-3.5" />
             New Emergency
           </Link>
           <Link
             href="/employee/outages/new-planned"
-            className="px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-sm brand-btn-primary font-medium text-xs shadow-xs flex items-center gap-1.5"
           >
             <Calendar className="w-3.5 h-3.5" />
             Schedule Shutdown
@@ -85,7 +85,7 @@ export default function EmployeeOutagesListPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-white p-4 rounded-sm border border-gray-200/90 shadow-xs">
         <form onSubmit={handleFilterSubmit} className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
@@ -127,7 +127,7 @@ export default function EmployeeOutagesListPage() {
 
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold shadow-sm transition-colors"
+            className="px-4 py-2 rounded-sm brand-btn-primary text-xs font-medium shadow-xs"
           >
             Filter Records
           </button>
@@ -135,15 +135,15 @@ export default function EmployeeOutagesListPage() {
       </div>
 
       {/* Table view */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-200/90 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-500">
+          <div className="p-12 text-center text-xs text-gray-500">
             Loading outage records...
           </div>
         ) : outages.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+              <thead className="bg-gray-50/80 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="px-5 py-3.5">Ref / Type</th>
                   <th className="px-5 py-3.5">Title & Coverage</th>
@@ -211,7 +211,7 @@ export default function EmployeeOutagesListPage() {
                     <td className="px-5 py-3.5 text-right whitespace-nowrap">
                       <Link
                         href={`/employee/outages/${outage.id}`}
-                        className="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white font-semibold text-xs transition-colors inline-block"
+                        className="px-3 py-1 rounded-xs bg-teal-50 text-primary border border-teal-200 hover:bg-primary hover:text-white font-medium text-[11px] transition-colors inline-block"
                       >
                         Manage &rarr;
                       </Link>

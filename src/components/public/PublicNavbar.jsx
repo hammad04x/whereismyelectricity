@@ -20,25 +20,25 @@ export default function PublicNavbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-xs">
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200/80 shadow-[0px_1px_1px_0px_#00000010]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 gap-4">
-          {/* Brand Logo - Compact and clean on one line */}
+        <div className="flex items-center justify-between h-[65px] gap-4">
+          {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-700 transition-colors">
-              <Zap className="w-5 h-5 text-amber-300 fill-amber-300" />
+            <div className="w-9 h-9 rounded-sm bg-gradient-to-r from-one via-two to-three flex items-center justify-center text-white shadow-xs">
+              <Zap className="w-5 h-5 fill-white" />
             </div>
             <div className="flex items-center gap-1.5 whitespace-nowrap">
-              <span className="font-extrabold text-lg text-slate-900 tracking-tight">
-                POWER<span className="text-blue-600">GRID</span>
+              <span className="font-bold text-lg text-gray-900 tracking-tight">
+                POWER<span className="text-primary">GRID</span>
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200">
+              <span className="text-[10px] font-semibold uppercase tracking-wider bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded-xs border border-gray-200">
                 DISCOM
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links - Single Line, NO Icons, Clean & Professional */}
+          {/* Desktop Nav Links - Single Line */}
           <nav className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -46,10 +46,10 @@ export default function PublicNavbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  className={`px-3 py-1.5 rounded-sm text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-blue-600 bg-blue-50 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                      ? 'text-primary bg-teal-50 font-semibold'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70'
                   }`}
                 >
                   {link.name}
@@ -58,7 +58,7 @@ export default function PublicNavbar() {
             })}
           </nav>
 
-          {/* Medium/Large Screens (lg to xl) - Slightly tighter spacing but strictly single line */}
+          {/* Medium Screens */}
           <nav className="hidden md:flex xl:hidden items-center gap-0.5">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -66,10 +66,10 @@ export default function PublicNavbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`px-2.5 py-1.5 rounded-sm text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-blue-600 bg-blue-50 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      ? 'text-primary bg-teal-50 font-semibold'
+                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100/70'
                   }`}
                 >
                   {link.name}
@@ -78,12 +78,12 @@ export default function PublicNavbar() {
             })}
           </nav>
 
-          {/* Right Action Controls: Set Your Area & Staff Portal */}
+          {/* Right Action Controls */}
           <div className="hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
             <LocationHeaderControl />
             <Link
               href="/employee-login"
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-blue-600 transition-colors shadow-xs whitespace-nowrap"
+              className="px-3.5 py-1.5 rounded-sm text-xs font-medium brand-btn-primary shadow-xs whitespace-nowrap"
             >
               Staff Portal
             </Link>
@@ -95,7 +95,7 @@ export default function PublicNavbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
+              className="p-2 rounded-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -106,7 +106,7 @@ export default function PublicNavbar() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1 shadow-lg animate-in slide-in-from-top-1">
+        <div className="md:hidden border-t border-gray-200 bg-white px-4 py-3 space-y-1 shadow-lg">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -114,21 +114,21 @@ export default function PublicNavbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                className={`block px-3 py-2 rounded-sm text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-blue-600 bg-blue-50 font-semibold'
-                    : 'text-slate-700 hover:bg-slate-100'
+                    ? 'text-primary bg-teal-50 font-semibold'
+                    : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
                 {link.name}
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-slate-100 mt-2">
+          <div className="pt-2 border-t border-gray-100 mt-2">
             <Link
               href="/employee-login"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-blue-600 transition-colors"
+              className="w-full flex items-center justify-center px-4 py-2 rounded-sm text-xs font-medium brand-btn-primary"
             >
               Staff Portal
             </Link>

@@ -77,15 +77,12 @@ export default function AdminRecoveryPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="pb-4 border-b border-slate-200">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 mb-1">
-          <ShieldAlert className="w-3.5 h-3.5" /> Zero-Data-Loss Architecture
-        </div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-          Soft-Deleted Records & Recovery Console
+      <div className="pb-1">
+        <h1 className="header">
+          Record Recovery Console
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
-          PowerGrid enforces a strictly non-destructive zero physical deletion policy. Soft-deleted records retain complete forensic integrity and can be audited and restored here.
+        <p className="header-title">
+          Zero-physical-deletion compliance — inspect and restore soft-deleted records
         </p>
       </div>
 
@@ -107,16 +104,16 @@ export default function AdminRecoveryPage() {
       )}
 
       {/* Model Selection Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 pb-2">
         {['outage', 'user', 'department', 'area', 'feeder'].map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setModel(m)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase transition-colors ${
+            className={`px-3.5 py-1.5 rounded-sm text-xs font-medium uppercase transition-colors ${
               model === m
-                ? 'bg-amber-500 text-slate-950 shadow-sm'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'brand-btn-primary shadow-xs'
+                : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'
             }`}
           >
             {m}s
@@ -125,15 +122,15 @@ export default function AdminRecoveryPage() {
       </div>
 
       {/* Deleted Items Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-200/90 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-500">
+          <div className="p-12 text-center text-xs text-gray-500">
             Querying soft-deleted {model} records...
           </div>
         ) : items.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+              <thead className="bg-gray-50/80 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="px-5 py-3.5">Record ID</th>
                   <th className="px-5 py-3.5">Identifier / Name</th>

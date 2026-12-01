@@ -106,29 +106,28 @@ export default function HomeMapSection({ initialLocations = [] }) {
   };
 
   return (
-    <section className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden p-6 sm:p-8">
+    <section className="bg-white rounded-sm border border-gray-200/90 shadow-xs overflow-hidden p-5 sm:p-6">
       {/* Section Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-100 pb-4 mb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-primary block mb-1">
             LIVE GEOGRAPHICAL GRID • BANASKANTHA DISTRICT
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            District Electricity Outage & Feeder Map
+          </span>
+          <h2 className="header">
+            District Outage &amp; Feeder Map
           </h2>
-          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
-            Live interactive satellite & GIS mapping of active feeder line disruptions, scheduled transformer maintenance, and restored rural and urban supply.
+          <p className="header-title max-w-2xl">
+            Interactive satellite &amp; street mapping of active disruptions, scheduled maintenance, and normal supply.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <Link
             href="/map"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-900 hover:bg-blue-600 text-white shadow-sm transition-all shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-sm font-medium text-xs brand-btn-primary shadow-xs shrink-0"
           >
-            <Map className="w-4 h-4 text-amber-400" />
-            Open Dedicated Map View
+            <Map className="w-4 h-4" />
+            Open Dedicated Map
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

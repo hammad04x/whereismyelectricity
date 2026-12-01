@@ -8,7 +8,7 @@ import ManualLocationModal from '../../components/location/ManualLocationModal';
 export default function PublicLayout({ children }) {
   return (
     <LocationProvider>
-      <div className="min-h-screen flex flex-col bg-slate-50">
+      <div className="min-h-screen flex flex-col bg-[#fafafa]">
         <PublicNavbar />
         <main className="flex-1">{children}</main>
         <PublicFooter />
@@ -18,4 +18,3 @@ export default function PublicLayout({ children }) {
     </LocationProvider>
   );
 }
-

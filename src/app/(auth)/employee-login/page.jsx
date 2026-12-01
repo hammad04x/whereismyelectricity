@@ -5,14 +5,12 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import {
   Zap,
-  Shield,
   Eye,
   EyeOff,
   Lock,
-  User,
-  ArrowRight,
+  Mail,
   AlertCircle,
-  CheckCircle,
+  ArrowLeft,
 } from 'lucide-react';
 
 export default function EmployeeLoginPage() {
@@ -64,178 +62,174 @@ export default function EmployeeLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand Header */}
-        <Link href="/" className="flex items-center justify-center gap-2.5 mb-6 group">
-          <div className="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 group-hover:bg-blue-500 transition-colors">
-            <Zap className="w-6 h-6 text-amber-300 fill-amber-300" />
-          </div>
-          <span className="font-extrabold text-2xl text-white tracking-tight">
-            POWER<span className="text-blue-500">GRID</span>
-          </span>
-        </Link>
+    <main className="min-h-screen bg-[#fafafa] flex flex-col items-center justify-center relative overflow-hidden px-4 py-10">
+      {/* Subtle Background Decorative Accents matching Wheyer Login */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/30 rounded-full blur-[120px] pointer-events-none" />
 
-        <h2 className="text-center text-2xl font-bold tracking-tight text-white">
-          Department Portal Sign In
-        </h2>
-        <p className="mt-1 text-center text-xs text-slate-400">
-          Authorized Electricity Department Employees & Administrators
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-slate-800/90 border border-slate-700/80 py-8 px-6 shadow-xl rounded-2xl sm:px-10">
-          {errorMessage && (
-            <div className="mb-6 p-3 rounded-lg bg-red-500/10 border border-red-500/30 flex items-center gap-2.5 text-xs text-red-300">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-              <span>{errorMessage}</span>
+      {/* Centered Clean White Login Card */}
+      <div className="relative w-full max-w-[460px] bg-white border border-neutral-100 rounded-sm shadow-[0_8px_40px_-12px_rgba(0,0,0,0.08)] p-8 md:p-11 z-10">
+        {/* Brand & Heading */}
+        <div className="text-center mb-8">
+          <Link href="/" className="inline-flex items-center gap-2 mb-5 group">
+            <div className="w-9 h-9 rounded-sm bg-gradient-to-r from-one via-two to-three flex items-center justify-center text-white shadow-xs">
+              <Zap className="w-5 h-5 fill-white" />
             </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-5">
-            {/* Identifier input */}
-            <div>
-              <label
-                htmlFor="identifier"
-                className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-1"
-              >
-                Email or Employee Code
-              </label>
-              <div className="relative rounded-lg shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <User className="h-4 w-4 text-slate-400" />
-                </div>
-                <input
-                  id="identifier"
-                  type="text"
-                  required
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. emp.palanpur@powergrid.gov.in"
-                  className="block w-full pl-9 pr-3 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Password input */}
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-xs font-semibold text-slate-200 uppercase tracking-wider mb-1"
-              >
-                Password
-              </label>
-              <div className="relative rounded-lg shadow-sm">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-4 w-4 text-slate-400" />
-                </div>
-                <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="block w-full pl-9 pr-10 py-2.5 bg-slate-900 border border-slate-700 rounded-lg text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-200"
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" />
-                  ) : (
-                    <Eye className="h-4 w-4" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Submit button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-transparent rounded-lg shadow-md text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 transition-colors"
-            >
-              {loading ? 'Authenticating...' : 'Sign In to Portal'}
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-
-          {/* Quick Demo Credentials Autofill */}
-          <div className="mt-8 pt-6 border-t border-slate-700/80">
-            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">
-              Quick Test Credentials:
+            <span className="font-bold text-xl text-gray-900 tracking-tight">
+              POWER<span className="text-primary">GRID</span>
             </span>
-            <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() =>
-                  fillCredentials('admin@powergrid.gov.in', 'Admin@12345')
-                }
-                className="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/70 border border-slate-700/80 text-xs text-slate-300 flex items-center justify-between transition-colors"
-              >
-                <div>
-                  <span className="font-bold text-blue-400 block">
-                    Super Administrator
-                  </span>
-                  <span className="text-[11px] text-slate-500 font-mono">
-                    admin@powergrid.gov.in
-                  </span>
-                </div>
-                <span className="text-[11px] text-slate-400">Autofill &rarr;</span>
-              </button>
+          </Link>
 
-              <button
-                type="button"
-                onClick={() =>
-                  fillCredentials('dept.palanpur@powergrid.gov.in', 'Dept@12345')
-                }
-                className="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/70 border border-slate-700/80 text-xs text-slate-300 flex items-center justify-between transition-colors"
-              >
-                <div>
-                  <span className="font-bold text-amber-400 block">
-                    Department Admin (Palanpur)
-                  </span>
-                  <span className="text-[11px] text-slate-500 font-mono">
-                    dept.palanpur@powergrid.gov.in
-                  </span>
-                </div>
-                <span className="text-[11px] text-slate-400">Autofill &rarr;</span>
-              </button>
+          <h1 className="text-[28px] font-semibold text-neutral-900 tracking-tight leading-tight">
+            Staff Portal Login
+          </h1>
+          <p className="text-sm text-neutral-500 font-light mt-1">
+            Sign in to access your administrative or operations dashboard
+          </p>
+        </div>
 
+        {errorMessage && (
+          <div className="mb-5 p-3 rounded-sm bg-red-50 border border-red-200 flex items-center gap-2 text-xs text-red-700">
+            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-5">
+          {/* Identifier */}
+          <div>
+            <label
+              htmlFor="identifier"
+              className="block text-xs font-medium text-gray-600 mb-1.5"
+            >
+              Email or Employee Code <span className="text-red-500">*</span>
+            </label>
+            <div className="relative flex items-center">
+              <Mail size={16} className="text-gray-400 absolute left-3 pointer-events-none" />
+              <input
+                id="identifier"
+                type="text"
+                required
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="e.g. emp.palanpur@powergrid.gov.in"
+                className="w-full border border-gray-300 rounded-xs pl-9 pr-3 py-2.5 text-sm text-gray-900 bg-white placeholder:text-gray-400 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Password */}
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-xs font-medium text-gray-600 mb-1.5"
+            >
+              Password <span className="text-red-500">*</span>
+            </label>
+            <div className="relative flex items-center">
+              <Lock size={16} className="text-gray-400 absolute left-3 pointer-events-none" />
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="w-full border border-gray-300 rounded-xs pl-9 pr-10 py-2.5 text-sm text-gray-900 bg-white placeholder:text-gray-400 outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-colors"
+              />
               <button
                 type="button"
-                onClick={() =>
-                  fillCredentials('emp.palanpur@powergrid.gov.in', 'Emp@12345')
-                }
-                className="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-700/70 border border-slate-700/80 text-xs text-slate-300 flex items-center justify-between transition-colors"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 text-gray-400 hover:text-gray-600 transition-colors"
+                aria-label="Toggle password visibility"
               >
-                <div>
-                  <span className="font-bold text-emerald-400 block">
-                    Field Engineer (Palanpur)
-                  </span>
-                  <span className="text-[11px] text-slate-500 font-mono">
-                    emp.palanpur@powergrid.gov.in
-                  </span>
-                </div>
-                <span className="text-[11px] text-slate-400">Autofill &rarr;</span>
+                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
             </div>
+          </div>
+
+          {/* Primary Gradient Submit Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3 px-4 rounded-sm brand-btn-primary text-sm font-medium shadow-md shadow-teal-100 disabled:opacity-50"
+          >
+            {loading ? 'Signing in...' : 'Sign in'}
+          </button>
+        </form>
+
+        {/* Quick Test Credentials */}
+        <div className="mt-7 pt-5 border-t border-gray-100">
+          <span className="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2.5 text-center">
+            Quick Test Credentials
+          </span>
+          <div className="space-y-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                fillCredentials('admin@powergrid.gov.in', 'Admin@12345')
+              }
+              className="w-full text-left px-3 py-2 rounded-xs bg-gray-50 hover:bg-grid-50 border border-gray-200/80 hover:border-grid-300 text-xs flex items-center justify-between transition-colors"
+            >
+              <div>
+                <span className="font-semibold text-gray-800 block">
+                  Super Administrator
+                </span>
+                <span className="text-[11px] text-gray-500 font-mono">
+                  admin@powergrid.gov.in
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-primary">Autofill &rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                fillCredentials('dept.palanpur@powergrid.gov.in', 'Dept@12345')
+              }
+              className="w-full text-left px-3 py-2 rounded-xs bg-gray-50 hover:bg-grid-50 border border-gray-200/80 hover:border-grid-300 text-xs flex items-center justify-between transition-colors"
+            >
+              <div>
+                <span className="font-semibold text-gray-800 block">
+                  Department Admin (Palanpur)
+                </span>
+                <span className="text-[11px] text-gray-500 font-mono">
+                  dept.palanpur@powergrid.gov.in
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-primary">Autofill &rarr;</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                fillCredentials('emp.palanpur@powergrid.gov.in', 'Emp@12345')
+              }
+              className="w-full text-left px-3 py-2 rounded-xs bg-gray-50 hover:bg-grid-50 border border-gray-200/80 hover:border-grid-300 text-xs flex items-center justify-between transition-colors"
+            >
+              <div>
+                <span className="font-semibold text-gray-800 block">
+                  Field Engineer (Palanpur)
+                </span>
+                <span className="text-[11px] text-gray-500 font-mono">
+                  emp.palanpur@powergrid.gov.in
+                </span>
+              </div>
+              <span className="text-[11px] font-medium text-primary">Autofill &rarr;</span>
+            </button>
           </div>
         </div>
 
-        {/* Back to public portal link */}
-        <p className="mt-6 text-center text-xs text-slate-400">
-          Looking for public area outages?{' '}
-          <Link href="/" className="font-semibold text-blue-400 hover:underline">
-            Return to Public Portal
+        <div className="mt-6 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-primary transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Back to Public Outage Portal
           </Link>
-        </p>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }
-

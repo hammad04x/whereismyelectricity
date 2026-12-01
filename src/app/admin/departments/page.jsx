@@ -70,22 +70,22 @@ export default function AdminDepartmentsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-1">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="header">
             Distribution Departments ({departments.length})
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Regional operational divisions governing substations, line crews, and localized outage reporting.
+          <p className="header-title">
+            Regional operational divisions governing substations, line crews, and localized outage reporting
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 rounded-sm brand-btn-primary font-medium text-xs shadow-xs flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
-          Add Department Division
+          Add Department
         </button>
       </div>
 
@@ -101,11 +101,11 @@ export default function AdminDepartmentsPage() {
         {departments.map((dept) => (
           <div
             key={dept.id}
-            className="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between"
+            className="p-5 rounded-sm border border-gray-200/90 bg-white shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs font-extrabold bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-100">
+                <span className="font-mono text-xs font-semibold bg-teal-50 text-primary px-2 py-0.5 rounded-xs border border-teal-200">
                   {dept.code}
                 </span>
                 <span className="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">

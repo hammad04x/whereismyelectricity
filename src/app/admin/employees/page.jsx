@@ -144,22 +144,22 @@ export default function AdminEmployeesPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 pb-1">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-            Workforce & Employee Accounts ({employees.length})
+          <h1 className="header">
+            Workforce & Accounts ({employees.length})
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
-            Provision official accounts, assign departmental roles, and enforce geographical jurisdictions.
+          <p className="header-title">
+            Provision official accounts, assign departmental roles, and enforce geographical jurisdictions
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 rounded-sm brand-btn-primary font-medium text-xs shadow-xs flex items-center gap-1.5"
         >
           <UserPlus className="w-4 h-4" />
-          Provision New Employee
+          Provision Employee
         </button>
       </div>
 
@@ -181,29 +181,29 @@ export default function AdminEmployeesPage() {
       )}
 
       {/* Search */}
-      <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm max-w-md">
+      <div className="bg-white p-3 rounded-sm border border-gray-200/90 shadow-xs max-w-md">
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-gray-400 absolute left-3 top-2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by employee name, email or code..."
-            className="w-full pl-9 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full pl-9 pr-3 py-1.5 text-xs border border-gray-300 rounded-xs focus:outline-none focus:border-primary"
           />
         </div>
       </div>
 
       {/* Employees Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-sm border border-gray-200/90 shadow-xs overflow-hidden">
         {loading ? (
-          <div className="p-12 text-center text-xs text-slate-500">
+          <div className="p-12 text-center text-xs text-gray-500">
             Loading employees...
           </div>
         ) : filteredEmployees.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+              <thead className="bg-gray-50/80 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="px-5 py-3.5">Employee</th>
                   <th className="px-5 py-3.5">Role & Department</th>

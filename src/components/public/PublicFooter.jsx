@@ -1,113 +1,98 @@
 import React from 'react';
 import Link from 'next/link';
-import { Zap, ShieldCheck, PhoneCall, Info } from 'lucide-react';
+import { Zap } from 'lucide-react';
 
 export default function PublicFooter() {
   return (
-    <footer className="bg-slate-900 text-slate-400 text-sm mt-auto border-t border-slate-800">
+    <footer className="bg-white border-t border-gray-200 text-gray-600 text-xs mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-          {/* Column 1: Brand & Purpose */}
+          {/* Brand & Summary */}
           <div className="space-y-3 md:col-span-1">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded bg-blue-600 flex items-center justify-center text-white">
-                <Zap className="w-4 h-4 text-amber-300 fill-amber-300" />
+            <Link href="/" className="inline-flex items-center gap-2">
+              <div className="w-7 h-7 rounded-sm bg-gradient-to-r from-one via-two to-three flex items-center justify-center text-white">
+                <Zap className="w-4 h-4 fill-white" />
               </div>
-              <span className="font-bold text-white tracking-tight text-base">
-                POWERGRID
+              <span className="font-bold text-gray-900 tracking-tight text-base">
+                POWER<span className="text-primary">GRID</span>
               </span>
-            </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Centralized electricity outage announcements, maintenance schedules,
-              and estimated restoration information directly from regional distribution units.
+            </Link>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              Centralized electricity outage notices, planned maintenance schedules, and restoration updates for Banaskantha District.
             </p>
-            <div className="pt-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[11px] bg-slate-800 text-emerald-400 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5" /> Official Utility Platform
-              </span>
-            </div>
           </div>
 
-          {/* Column 2: Resident Services */}
+          {/* Resident Services */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">
+            <h4 className="font-semibold text-gray-900 text-sm mb-3">
               Resident Services
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2">
               <li>
-                <Link href="/map" className="hover:text-white transition-colors text-amber-400 font-medium">
+                <Link href="/map" className="text-gray-600 hover:text-primary transition-colors">
                   Interactive Outage Map
                 </Link>
               </li>
               <li>
-                <Link href="/outages" className="hover:text-white transition-colors">
+                <Link href="/outages" className="text-gray-600 hover:text-primary transition-colors">
                   Current Electricity Outages
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/planned-shutdowns"
-                  className="hover:text-white transition-colors"
-                >
+                <Link href="/planned-shutdowns" className="text-gray-600 hover:text-primary transition-colors">
                   Planned Shutdown Schedules
                 </Link>
               </li>
               <li>
-                <Link href="/areas" className="hover:text-white transition-colors">
-                  Find Your Area & Feeder
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  How Restoration Works
+                <Link href="/areas" className="text-gray-600 hover:text-primary transition-colors">
+                  Find Your Area &amp; Feeder
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Important Transparency Principle */}
+          {/* Information */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">
-              Operational Principle
+            <h4 className="font-semibold text-gray-900 text-sm mb-3">
+              Information
             </h4>
-            <div className="bg-slate-800/80 p-3 rounded-lg border border-slate-700/60 text-[11px] text-slate-300 space-y-1.5">
-              <div className="flex items-center gap-1.5 font-semibold text-amber-400">
-                <Info className="w-3.5 h-3.5" />
-                Information Platform Notice
-              </div>
-              <p className="leading-relaxed">
-                Outage information and estimated restoration times are published by authorized
-                divisional engineers. Restoration estimates are indicative based on field assessments.
-              </p>
-            </div>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="text-gray-600 hover:text-primary transition-colors">
+                  About PowerGrid
+                </Link>
+              </li>
+              <li>
+                <span className="text-gray-500">
+                  Timezone: Asia/Kolkata (IST)
+                </span>
+              </li>
+            </ul>
           </div>
 
-          {/* Column 4: Department Access */}
+          {/* Department Access */}
           <div>
-            <h4 className="text-xs font-semibold text-slate-200 uppercase tracking-wider mb-3">
+            <h4 className="font-semibold text-gray-900 text-sm mb-3">
               Department Portal
             </h4>
-            <p className="text-xs text-slate-400 mb-3">
-              Authorized electricity department engineers and substation managers only.
+            <p className="text-xs text-gray-500 mb-3 leading-relaxed">
+              Authorized electricity department engineers and substation supervisors.
             </p>
             <Link
               href="/employee-login"
-              className="inline-block px-3 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-colors"
+              className="inline-block px-3.5 py-2 rounded-sm brand-btn-primary text-xs font-medium shadow-xs"
             >
-              Sign In to Employee Portal &rarr;
+              Sign In to Staff Portal &rarr;
             </Link>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 text-xs flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500">
-          <p>&copy; {new Date().getFullYear()} PowerGrid Electricity Information System. All rights reserved.</p>
-          <div className="flex gap-4">
-            <span>Server Timezone: Asia/Kolkata (IST)</span>
-            <span>Zero-Data-Loss Architecture</span>
-          </div>
+        <div className="pt-6 border-t border-gray-100 text-center text-xs text-gray-500">
+          <p suppressHydrationWarning>
+            &copy; {new Date().getFullYear()} PowerGrid Electricity Information System. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
   );
 }
-
