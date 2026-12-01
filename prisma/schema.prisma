@@ -1,0 +1,588 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  DEPARTMENT_ADMIN
+  EMPLOYEE
+}
+
+enum OutageType {
+  PLANNED
+  EMERGENCY
+}
+
+enum OutageStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  RESTORATION_ESTIMATED
+  RESTORED
+  CANCELLED
+}
+
+enum OutagePriority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+model User {
+  id                 String     @id @default(uuid()) @db.Uuid
+  employeeCode       String?    @map("employee_code")
+  fullName           String     @map("full_name")
+  email              String     @unique @map("email")
+  phone              String?    @map("phone")
+  passwordHash       String     @map("password_hash")
+  role               UserRole   @default(EMPLOYEE) @map("role")
+  departmentId       String?    @db.Uuid @map("department_id")
+  isActive           Boolean    @default(true) @map("is_active")
+  isEmailVerified    Boolean    @default(false) @map("is_email_verified")
+  lastLoginAt        DateTime?  @map("last_login_at")
+  passwordChangedAt  DateTime?  @map("password_changed_at")
+
+  // Mandatory 7 audit fields
+  createdAt          DateTime   @default(now()) @map("created_at")
+  createdBy          String?    @db.Uuid @map("created_by")
+  updatedAt          DateTime   @updatedAt @map("updated_at")
+  updatedBy          String?    @db.Uuid @map("updated_by")
+  is_deleted         Boolean    @default(false) @map("is_deleted")
+  deletedAt          DateTime?  @map("deleted_at")
+  deletedBy          String?    @db.Uuid @map("deleted_by")
+
+  department         Department? @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  assignments        EmployeeAreaAssignment[]
+  sessions           Session[]
+  notifications      Notification[]
+  subscriptions      UserAreaSubscription[]
+
+  @@index([is_deleted, isActive])
+  @@index([role, is_deleted])
+  @@index([departmentId, is_deleted])
+  @@map("users")
+}
+
+model Department {
+  id           String    @id @default(uuid()) @db.Uuid
+  name         String    @map("name")
+  code         String    @unique @map("code")
+  description  String?   @map("description")
+  contactEmail String?   @map("contact_email")
+  contactPhone String?   @map("contact_phone")
+  isActive     Boolean   @default(true) @map("is_active")
+
+  // Mandatory 7 audit fields
+  createdAt    DateTime  @default(now()) @map("created_at")
+  createdBy    String?   @db.Uuid @map("created_by")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+  updatedBy    String?   @db.Uuid @map("updated_by")
+  is_deleted   Boolean   @default(false) @map("is_deleted")
+  deletedAt    DateTime? @map("deleted_at")
+  deletedBy    String?   @db.Uuid @map("deleted_by")
+
+  users        User[]
+  feeders      Feeder[]
+  outages      Outage[]
+  assignments  EmployeeAreaAssignment[]
+
+  @@index([is_deleted, isActive])
+  @@map("departments")
+}
+
+model State {
+  id         String     @id @default(uuid()) @db.Uuid
+  name       String     @unique @map("name")
+  code       String     @unique @map("code")
+
+  // Mandatory 7 audit fields
+  createdAt  DateTime   @default(now()) @map("created_at")
+  createdBy  String?    @db.Uuid @map("created_by")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  updatedBy  String?    @db.Uuid @map("updated_by")
+  is_deleted Boolean    @default(false) @map("is_deleted")
+  deletedAt  DateTime?  @map("deleted_at")
+  deletedBy  String?    @db.Uuid @map("deleted_by")
+
+  districts          District[]
+  visitorPreferences AnonymousVisitorPreference[]
+
+  @@index([is_deleted])
+  @@map("states")
+}
+
+model District {
+  id                 String                       @id @default(uuid()) @db.Uuid
+  stateId            String                       @db.Uuid @map("state_id")
+  name               String                       @map("name")
+  code               String                       @map("code")
+
+  // Mandatory 7 audit fields
+  createdAt          DateTime                     @default(now()) @map("created_at")
+  createdBy          String?                      @db.Uuid @map("created_by")
+  updatedAt          DateTime                     @updatedAt @map("updated_at")
+  updatedBy          String?                      @db.Uuid @map("updated_by")
+  is_deleted         Boolean                      @default(false) @map("is_deleted")
+  deletedAt          DateTime?                    @map("deleted_at")
+  deletedBy          String?                      @db.Uuid @map("deleted_by")
+
+  state              State                        @relation(fields: [stateId], references: [id], onDelete: Restrict)
+  cities             City[]
+  villages           Village[]
+  visitorPreferences AnonymousVisitorPreference[]
+
+  @@index([stateId, is_deleted])
+  @@index([is_deleted])
+  @@map("districts")
+}
+
+model City {
+  id                 String                       @id @default(uuid()) @db.Uuid
+  districtId         String                       @db.Uuid @map("district_id")
+  name               String                       @map("name")
+  code               String                       @map("code")
+  taluka             String?                      @map("taluka")
+  latitude           Float?                       @map("latitude")
+  longitude          Float?                       @map("longitude")
+
+  // Mandatory 7 audit fields
+  createdAt          DateTime                     @default(now()) @map("created_at")
+  createdBy          String?                      @db.Uuid @map("created_by")
+  updatedAt          DateTime                     @updatedAt @map("updated_at")
+  updatedBy          String?                      @db.Uuid @map("updated_by")
+  is_deleted         Boolean                      @default(false) @map("is_deleted")
+  deletedAt          DateTime?                    @map("deleted_at")
+  deletedBy          String?                      @db.Uuid @map("deleted_by")
+
+  district           District                     @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  areas              Area[]
+  affectedIn         OutageAffectedArea[]
+  visitorPreferences AnonymousVisitorPreference[]
+
+  @@index([districtId, is_deleted])
+  @@index([is_deleted])
+  @@map("cities")
+}
+
+model Village {
+  id                 String                       @id @default(uuid()) @db.Uuid
+  districtId         String                       @db.Uuid @map("district_id")
+  name               String                       @map("name")
+  code               String                       @map("code")
+  taluka             String?                      @map("taluka")
+  latitude           Float?                       @map("latitude")
+  longitude          Float?                       @map("longitude")
+
+  // Mandatory 7 audit fields
+  createdAt          DateTime                     @default(now()) @map("created_at")
+  createdBy          String?                      @db.Uuid @map("created_by")
+  updatedAt          DateTime                     @updatedAt @map("updated_at")
+  updatedBy          String?                      @db.Uuid @map("updated_by")
+  is_deleted         Boolean                      @default(false) @map("is_deleted")
+  deletedAt          DateTime?                    @map("deleted_at")
+  deletedBy          String?                      @db.Uuid @map("deleted_by")
+
+  district           District                     @relation(fields: [districtId], references: [id], onDelete: Restrict)
+  areas              Area[]
+  affectedIn         OutageAffectedArea[]
+  visitorPreferences AnonymousVisitorPreference[]
+
+  @@index([districtId, is_deleted])
+  @@index([is_deleted])
+  @@map("villages")
+}
+
+model Area {
+  id                 String                       @id @default(uuid()) @db.Uuid
+  cityId             String?                      @db.Uuid @map("city_id")
+  villageId          String?                      @db.Uuid @map("village_id")
+  name               String                       @map("name")
+  code               String                       @map("code")
+  taluka             String?                      @map("taluka")
+  postalCode         String?                      @map("postal_code")
+  latitude           Float?                       @map("latitude")
+  longitude          Float?                       @map("longitude")
+
+  // Mandatory 7 audit fields
+  createdAt          DateTime                     @default(now()) @map("created_at")
+  createdBy          String?                      @db.Uuid @map("created_by")
+  updatedAt          DateTime                     @updatedAt @map("updated_at")
+  updatedBy          String?                      @db.Uuid @map("updated_by")
+  is_deleted         Boolean                      @default(false) @map("is_deleted")
+  deletedAt          DateTime?                    @map("deleted_at")
+  deletedBy          String?                      @db.Uuid @map("deleted_by")
+
+  city               City?                        @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  village            Village?                     @relation(fields: [villageId], references: [id], onDelete: Restrict)
+  feederAreas        FeederArea[]
+  assignments        EmployeeAreaAssignment[]
+  affectedIn         OutageAffectedArea[]
+  subscriptions      UserAreaSubscription[]
+  visitorPreferences AnonymousVisitorPreference[]
+
+  @@index([cityId, is_deleted])
+  @@index([villageId, is_deleted])
+  @@index([is_deleted])
+  @@index([latitude, longitude])
+  @@index([taluka, is_deleted])
+  @@map("areas")
+}
+
+model Feeder {
+  id           String                   @id @default(uuid()) @db.Uuid
+  name         String                   @map("name")
+  feederCode   String                   @map("feeder_code")
+  departmentId String                   @db.Uuid @map("department_id")
+  description  String?                  @map("description")
+  isActive     Boolean                  @default(true) @map("is_active")
+
+  // Mandatory 7 audit fields
+  createdAt    DateTime                 @default(now()) @map("created_at")
+  createdBy    String?                  @db.Uuid @map("created_by")
+  updatedAt    DateTime                 @updatedAt @map("updated_at")
+  updatedBy    String?                  @db.Uuid @map("updated_by")
+  is_deleted   Boolean                  @default(false) @map("is_deleted")
+  deletedAt    DateTime?                @map("deleted_at")
+  deletedBy    String?                  @db.Uuid @map("deleted_by")
+
+  department   Department               @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  feederAreas  FeederArea[]
+  outages      Outage[]
+  assignments  EmployeeAreaAssignment[]
+
+  @@index([departmentId, is_deleted])
+  @@index([is_deleted])
+  @@map("feeders")
+}
+
+model FeederArea {
+  id         String    @id @default(uuid()) @db.Uuid
+  feederId   String    @db.Uuid @map("feeder_id")
+  areaId     String    @db.Uuid @map("area_id")
+
+  // Mandatory 7 audit fields
+  createdAt  DateTime  @default(now()) @map("created_at")
+  createdBy  String?   @db.Uuid @map("created_by")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+  updatedBy  String?   @db.Uuid @map("updated_by")
+  is_deleted Boolean   @default(false) @map("is_deleted")
+  deletedAt  DateTime? @map("deleted_at")
+  deletedBy  String?   @db.Uuid @map("deleted_by")
+
+  feeder     Feeder    @relation(fields: [feederId], references: [id], onDelete: Restrict)
+  area       Area      @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  @@index([feederId, is_deleted])
+  @@index([areaId, is_deleted])
+  @@map("feeder_areas")
+}
+
+model EmployeeAreaAssignment {
+  id           String      @id @default(uuid()) @db.Uuid
+  userId       String      @db.Uuid @map("user_id")
+  areaId       String?     @db.Uuid @map("area_id")
+  feederId     String?     @db.Uuid @map("feeder_id")
+  departmentId String      @db.Uuid @map("department_id")
+  assignedAt   DateTime    @default(now()) @map("assigned_at")
+
+  // Mandatory 7 audit fields
+  createdAt    DateTime    @default(now()) @map("created_at")
+  createdBy    String?     @db.Uuid @map("created_by")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+  updatedBy    String?     @db.Uuid @map("updated_by")
+  is_deleted   Boolean     @default(false) @map("is_deleted")
+  deletedAt    DateTime?   @map("deleted_at")
+  deletedBy    String?     @db.Uuid @map("deleted_by")
+
+  user         User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  area         Area?       @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  feeder       Feeder?     @relation(fields: [feederId], references: [id], onDelete: Restrict)
+  department   Department  @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+
+  @@index([userId, is_deleted])
+  @@index([areaId, is_deleted])
+  @@index([departmentId, is_deleted])
+  @@map("employee_area_assignments")
+}
+
+model Outage {
+  id                         String               @id @default(uuid()) @db.Uuid
+  outageNumber               String               @unique @map("outage_number")
+  title                      String               @map("title")
+  description                String?              @map("description")
+  outageType                 OutageType           @map("outage_type")
+  reason                     String               @map("reason")
+  status                     OutageStatus         @default(DRAFT) @map("status")
+  priority                   OutagePriority       @default(MEDIUM) @map("priority")
+  departmentId               String               @db.Uuid @map("department_id")
+  feederId                   String?              @db.Uuid @map("feeder_id")
+  scheduledStartAt           DateTime?            @map("scheduled_start_at")
+  scheduledEndAt             DateTime?            @map("scheduled_end_at")
+  actualStartAt              DateTime?            @map("actual_start_at")
+  actualRestorationAt        DateTime?            @map("actual_restoration_at")
+  estimatedRestorationAt     DateTime?            @map("estimated_restoration_at")
+  lastRestorationEstimateAt  DateTime?            @map("last_restoration_estimate_at")
+  publishedAt                DateTime?            @map("published_at")
+  version                    Int                  @default(1) @map("version")
+
+  // Mandatory 7 audit fields
+  createdAt                  DateTime             @default(now()) @map("created_at")
+  createdBy                  String?              @db.Uuid @map("created_by")
+  updatedAt                  DateTime             @updatedAt @map("updated_at")
+  updatedBy                  String?              @db.Uuid @map("updated_by")
+  is_deleted                 Boolean              @default(false) @map("is_deleted")
+  deletedAt                  DateTime?            @map("deleted_at")
+  deletedBy                  String?              @db.Uuid @map("deleted_by")
+
+  department                 Department           @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  feeder                     Feeder?              @relation(fields: [feederId], references: [id], onDelete: Restrict)
+  affectedAreas              OutageAffectedArea[]
+  updates                    OutageUpdate[]
+
+  @@index([is_deleted, status])
+  @@index([departmentId, is_deleted])
+  @@index([outageType, status, is_deleted])
+  @@index([scheduledStartAt, is_deleted])
+  @@index([estimatedRestorationAt, is_deleted])
+  @@map("outages")
+}
+
+model OutageAffectedArea {
+  id         String     @id @default(uuid()) @db.Uuid
+  outageId   String     @db.Uuid @map("outage_id")
+  areaId     String?    @db.Uuid @map("area_id")
+  cityId     String?    @db.Uuid @map("city_id")
+  villageId  String?    @db.Uuid @map("village_id")
+  notes      String?    @map("notes")
+
+  // Mandatory 7 audit fields
+  createdAt  DateTime   @default(now()) @map("created_at")
+  createdBy  String?    @db.Uuid @map("created_by")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  updatedBy  String?    @db.Uuid @map("updated_by")
+  is_deleted Boolean    @default(false) @map("is_deleted")
+  deletedAt  DateTime?  @map("deleted_at")
+  deletedBy  String?    @db.Uuid @map("deleted_by")
+
+  outage     Outage     @relation(fields: [outageId], references: [id], onDelete: Restrict)
+  area       Area?      @relation(fields: [areaId], references: [id], onDelete: Restrict)
+  city       City?      @relation(fields: [cityId], references: [id], onDelete: Restrict)
+  village    Village?   @relation(fields: [villageId], references: [id], onDelete: Restrict)
+
+  @@index([outageId, is_deleted])
+  @@index([areaId, is_deleted])
+  @@index([cityId, is_deleted])
+  @@index([villageId, is_deleted])
+  @@map("outage_affected_areas")
+}
+
+model OutageUpdate {
+  id                             String        @id @default(uuid()) @db.Uuid
+  outageId                       String        @db.Uuid @map("outage_id")
+  previousStatus                 OutageStatus? @map("previous_status")
+  newStatus                      OutageStatus  @map("new_status")
+  message                        String        @map("message")
+  previousEstimatedRestorationAt DateTime?     @map("previous_estimated_restoration_at")
+  newEstimatedRestorationAt      DateTime?     @map("new_estimated_restoration_at")
+  updateType                     String        @map("update_type")
+  publishedAt                    DateTime      @default(now()) @map("published_at")
+
+  // Mandatory 7 audit fields
+  createdAt                      DateTime      @default(now()) @map("created_at")
+  createdBy                      String?       @db.Uuid @map("created_by")
+  updatedAt                      DateTime      @updatedAt @map("updated_at")
+  updatedBy                      String?       @db.Uuid @map("updated_by")
+  is_deleted                     Boolean       @default(false) @map("is_deleted")
+  deletedAt                      DateTime?     @map("deleted_at")
+  deletedBy                      String?       @db.Uuid @map("deleted_by")
+
+  outage                         Outage        @relation(fields: [outageId], references: [id], onDelete: Restrict)
+
+  @@index([outageId, is_deleted])
+  @@index([publishedAt, is_deleted])
+  @@map("outage_updates")
+}
+
+model Notification {
+  id               String       @id @default(uuid()) @db.Uuid
+  userId           String?      @db.Uuid @map("user_id")
+  title            String       @map("title")
+  message          String       @map("message")
+  notificationType String       @map("notification_type")
+  referenceType    String?      @map("reference_type")
+  referenceId      String?      @map("reference_id")
+  isRead           Boolean      @default(false) @map("is_read")
+  readAt           DateTime?    @map("read_at")
+  dismissedAt      DateTime?    @map("dismissed_at")
+  idempotencyKey   String?      @map("idempotency_key")
+
+  // Mandatory 7 audit fields
+  createdAt        DateTime     @default(now()) @map("created_at")
+  createdBy        String?      @db.Uuid @map("created_by")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+  updatedBy        String?      @db.Uuid @map("updated_by")
+  is_deleted       Boolean      @default(false) @map("is_deleted")
+  deletedAt        DateTime?    @map("deleted_at")
+  deletedBy        String?      @db.Uuid @map("deleted_by")
+
+  user             User?        @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, is_deleted])
+  @@index([isRead, is_deleted])
+  @@index([idempotencyKey])
+  @@map("notifications")
+}
+
+model UserAreaSubscription {
+  id                  String     @id @default(uuid()) @db.Uuid
+  userId              String?    @db.Uuid @map("user_id")
+  email               String?    @map("email")
+  phone               String?    @map("phone")
+  areaId              String     @db.Uuid @map("area_id")
+  notificationEnabled Boolean    @default(true) @map("notification_enabled")
+  preferredChannels   String[]   @default(["IN_APP"]) @map("preferred_channels")
+
+  // Mandatory 7 audit fields
+  createdAt           DateTime   @default(now()) @map("created_at")
+  createdBy           String?    @db.Uuid @map("created_by")
+  updatedAt           DateTime   @updatedAt @map("updated_at")
+  updatedBy           String?    @db.Uuid @map("updated_by")
+  is_deleted          Boolean    @default(false) @map("is_deleted")
+  deletedAt           DateTime?  @map("deleted_at")
+  deletedBy           String?    @db.Uuid @map("deleted_by")
+
+  user                User?      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  area                Area       @relation(fields: [areaId], references: [id], onDelete: Restrict)
+
+  @@index([userId, is_deleted])
+  @@index([areaId, is_deleted])
+  @@map("user_area_subscriptions")
+}
+
+model Session {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @db.Uuid @map("user_id")
+  tokenHash  String     @unique @map("token_hash")
+  expiresAt  DateTime   @map("expires_at")
+  revokedAt  DateTime?  @map("revoked_at")
+  lastUsedAt DateTime?  @map("last_used_at")
+
+  // Mandatory 7 audit fields
+  createdAt  DateTime   @default(now()) @map("created_at")
+  createdBy  String?    @db.Uuid @map("created_by")
+  updatedAt  DateTime   @updatedAt @map("updated_at")
+  updatedBy  String?    @db.Uuid @map("updated_by")
+  is_deleted Boolean    @default(false) @map("is_deleted")
+  deletedAt  DateTime?  @map("deleted_at")
+  deletedBy  String?    @db.Uuid @map("deleted_by")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([tokenHash, is_deleted])
+  @@index([userId, is_deleted])
+  @@map("sessions")
+}
+
+model AuditLog {
+  id           String     @id @default(uuid()) @db.Uuid
+  actorId      String?    @db.Uuid @map("actor_id")
+  actorType    String     @map("actor_type")
+  action       String     @map("action")
+  entityType   String     @map("entity_type")
+  entityId     String?    @map("entity_id")
+  previousData Json?      @map("previous_data")
+  newData      Json?      @map("new_data")
+  ipAddress    String?    @map("ip_address")
+  userAgent    String?    @map("user_agent")
+  requestId    String?    @map("request_id")
+  metadata     Json?      @map("metadata")
+
+  // Mandatory 7 audit fields
+  createdAt    DateTime   @default(now()) @map("created_at")
+  createdBy    String?    @db.Uuid @map("created_by")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  updatedBy    String?    @db.Uuid @map("updated_by")
+  is_deleted   Boolean    @default(false) @map("is_deleted")
+  deletedAt    DateTime?  @map("deleted_at")
+  deletedBy    String?    @db.Uuid @map("deleted_by")
+
+  @@index([actorId, is_deleted])
+  @@index([entityType, entityId, is_deleted])
+  @@index([action, createdAt])
+  @@map("audit_logs")
+}
+
+model DeliveryOutbox {
+  id             String     @id @default(uuid()) @db.Uuid
+  notificationId String?    @db.Uuid @map("notification_id")
+  channel        String     @map("channel")
+  recipient      String     @map("recipient")
+  payload        Json       @map("payload")
+  status         String     @default("PENDING") @map("status")
+  attempts       Int        @default(0) @map("attempts")
+  lastAttemptAt  DateTime?  @map("last_attempt_at")
+  errorMessage   String?    @map("error_message")
+
+  // Mandatory 7 audit fields
+  createdAt      DateTime   @default(now()) @map("created_at")
+  createdBy      String?    @db.Uuid @map("created_by")
+  updatedAt      DateTime   @updatedAt @map("updated_at")
+  updatedBy      String?    @db.Uuid @map("updated_by")
+  is_deleted     Boolean    @default(false) @map("is_deleted")
+  deletedAt      DateTime?  @map("deleted_at")
+  deletedBy      String?    @db.Uuid @map("deleted_by")
+
+  @@index([status, is_deleted])
+  @@map("delivery_outboxes")
+}
+
+enum LocationSource {
+  GPS_CURRENT_VISIT
+  GPS_SAVED_PREFERENCE
+  MANUAL_SELECTION
+  EXISTING_SAVED_PREFERENCE
+}
+
+model AnonymousVisitorPreference {
+  id                  String         @id @default(uuid()) @db.Uuid
+  visitorTokenHash    String         @unique @map("visitor_token_hash")
+  preferredStateId    String?        @db.Uuid @map("preferred_state_id")
+  preferredDistrictId String?        @db.Uuid @map("preferred_district_id")
+  preferredCityId     String?        @db.Uuid @map("preferred_city_id")
+  preferredVillageId  String?        @db.Uuid @map("preferred_village_id")
+  preferredAreaId     String?        @db.Uuid @map("preferred_area_id")
+  preferredTaluka     String?        @map("preferred_taluka")
+  locationSource      LocationSource @default(MANUAL_SELECTION) @map("location_source")
+  expiresAt           DateTime       @map("expires_at")
+
+  // Mandatory 7 audit fields
+  createdAt           DateTime       @default(now()) @map("created_at")
+  createdBy           String?        @db.Uuid @map("created_by")
+  updatedAt           DateTime       @updatedAt @map("updated_at")
+  updatedBy           String?        @db.Uuid @map("updated_by")
+  is_deleted          Boolean        @default(false) @map("is_deleted")
+  deletedAt           DateTime?      @map("deleted_at")
+  deletedBy           String?        @db.Uuid @map("deleted_by")
+
+  state               State?         @relation(fields: [preferredStateId], references: [id], onDelete: SetNull)
+  district            District?      @relation(fields: [preferredDistrictId], references: [id], onDelete: SetNull)
+  city                City?          @relation(fields: [preferredCityId], references: [id], onDelete: SetNull)
+  village             Village?       @relation(fields: [preferredVillageId], references: [id], onDelete: SetNull)
+  area                Area?          @relation(fields: [preferredAreaId], references: [id], onDelete: SetNull)
+
+  @@index([visitorTokenHash, is_deleted])
+  @@index([preferredAreaId, is_deleted])
+  @@index([preferredCityId, is_deleted])
+  @@index([preferredVillageId, is_deleted])
+  @@index([expiresAt])
+  @@map("anonymous_visitor_preferences")
+}
+
+
